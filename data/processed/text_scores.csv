@@ -1,0 +1,30 @@
+file,company_key,risk_words,negative_per_1000,uncertainty_per_1000,going_loss_per_1000,regulatory_per_1000
+HDB Financial Services Limited.txt,hdb financial services,33931,7.84,22.81,0.0,9.14
+Chemplast Sanmar Limited.txt,chemplast sanmar,19517,6.87,20.09,0.1,3.02
+Vishal Mega Mart Limited.txt,vishal mega mart,24301,4.9,16.91,0.04,2.76
+Dr Agarwal's Healthcare Limited.txt,dr agarwal s healthcare,34691,5.13,19.08,0.0,4.06
+ACME Solar Holdings Limited.txt,acme solar holdings,37462,4.99,16.34,0.03,2.59
+Tata Capital Ltd.txt,tata capital,39609,6.74,18.81,0.0,6.61
+NTPC Green Energy Limited.txt,ntpc green energy,42921,4.71,19.73,0.0,4.05
+Star Health and Allied Insurance Company Limited.txt,star health allied insurance company,29048,10.33,22.86,0.07,5.3
+Hyundai Motor India Limited.txt,hyundai motor,43185,6.32,21.37,0.0,2.59
+One97 Communications.txt,one97 communications,37975,6.37,20.3,0.03,7.19
+Schloss Bangalore Limited.txt,schloss bangalore,45043,6.82,18.54,0.07,3.09
+Nuvoco Vistas Corporation Limited.txt,nuvoco vistas corporation,39828,7.38,19.79,0.1,3.41
+PB Fintech.txt,pb fintech,30673,6.06,20.54,0.03,4.96
+Afcons Infrastructure Limited.txt,afcons infrastructure,37747,5.11,19.42,0.0,3.21
+Jio Platforms Ltd..txt,jio platforms,30371,8.76,18.24,0.1,7.67
+FSN E Commerce Ventures Limited (Nykaa).txt,fsn e commerce ventures nykaa,31975,5.97,23.3,0.06,3.32
+Swiggy Limited.txt,swiggy,32640,6.5,20.37,0.03,3.68
+SBI Funds Management Ltd..txt,sbi funds management,36683,7.52,17.15,0.0,12.19
+Indian Railway Finance Corporation Limited.txt,indian railway finance corporation,21402,5.42,20.93,0.0,7.62
+Life Insurance Corporation of India (LIC).txt,life insurance corporation of lic,40525,6.71,17.03,0.0,4.76
+AWL Agri Business Limited (formerly Adani Wilmar Limited).txt,awl agri business formerly adani wilmar,26205,7.63,21.6,0.04,4.08
+Eternal Limited.txt,eternal,27765,6.59,21.86,0.0,3.89
+Hexaware Technologies Limited.txt,hexaware technologies,31410,5.44,22.29,0.0,4.52
+Ola Electric Mobility Limited.txt,ola electric mobility,40307,5.36,19.62,0.2,3.32
+National Stock Exchange of India Ltd..txt,national stock exchange of,44358,7.08,18.98,0.05,14.34
+CarTrade Tech Limited.txt,cartrade tech,20729,5.89,22.43,0.0,3.76
+Manipal Health Enterprises Ltd..txt,manipal health enterprises,48165,5.98,16.92,0.0,5.19
+Mahanadi Coalfields Ltd..txt,mahanadi coalfields,44515,4.63,12.98,0.02,3.28
+Clean Max Enviro Energy Solutions Ltd..txt,clean max enviro energy solutions,45216,5.64,16.54,0.09,3.87

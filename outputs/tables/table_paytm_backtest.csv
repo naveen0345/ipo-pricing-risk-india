@@ -1,0 +1,4 @@
+model,paytm_probability_of_loss,riskier_than_pct_of_same_year_ipos
+Logistic regression,0.928,97.9
+Random forest,0.869,91.5
+XGBoost,0.8859999775886536,93.6

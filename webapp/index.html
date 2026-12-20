@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPO Pricing-Risk Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/static/chart.umd.js"></script>
+<style>
+:root{--bg:#080d1a;--bg2:#0d1426;--card:rgba(21,30,52,.72);--line:#233050;--ink:#e9eefb;--mut:#95a3c0;--acc:#6aa5ff;--acc2:#9b7bff;--red:#ff6b6b;--amb:#ffc247;--grn:#38d9a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#1b2f66 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#2a1d5c 0%,transparent 55%),var(--bg);min-height:100vh;line-height:1.55}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,13,26,.78);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;transition:.2s}
+nav a:hover{color:#fff;background:#18233f}nav a.on{color:#fff;background:linear-gradient(135deg,#2a58b8,#5b3fc9)}
+main{max-width:1240px;margin:0 auto;padding:26px 20px 70px}
+section.page{display:none;animation:fade .35s ease}section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:44px;line-height:1.1;margin:0 0 14px;letter-spacing:-.03em;font-weight:800}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}h3{font-size:17px;margin:0 0 10px}
+.lead{color:var(--mut);font-size:17px;max-width:780px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:34px 34px;border-radius:24px;border:1px solid #2a3c6e;background:linear-gradient(135deg,rgba(32,58,125,.55),rgba(60,36,130,.35));margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#6aa5ff55,transparent 70%)}
+.kick{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9bb8f5;margin-bottom:8px}
+.row{display:grid;gap:16px}.c4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.c3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.c2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media(max-width:560px){.c2{grid-template-columns:1fr}h1{font-size:32px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;backdrop-filter:blur(6px)}
+.card h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
+.kpi{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.red{color:var(--red)}.grn{color:var(--grn)}.amb{color:var(--amb)}.blu{color:var(--acc)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#3b73e6,#7b54e6);padding:11px 20px;border-radius:12px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn.ghost{background:#18233f;border:1px solid var(--line)}
+.chip{display:inline-block;border:1px solid var(--line);background:#121b33;color:var(--ink);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}.chip:hover{border-color:var(--acc)}.chip.on{background:#244aa0;border-color:var(--acc)}
+.seg{display:inline-flex;background:#101931;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:8px 16px;border-radius:9px;cursor:pointer}.seg button.on{background:#244aa0;color:#fff}
+.badge{display:inline-block;padding:5px 13px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em;color:#07101f}
+.story{border-left:4px solid var(--acc);background:#0f1830;padding:12px 18px;border-radius:0 12px 12px 0;color:#d7e1f7;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px;font-weight:600}
+input[type=number],input[type=text],select,textarea{width:100%;background:#0e1730;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #3b73e6;border-color:transparent}
+input[type=range]{width:100%;accent-color:#6aa5ff}
+.two{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center}
+.tip{border-bottom:1px dotted var(--mut);cursor:help;position:relative}
+.tip:hover:after{content:attr(data-tip);position:absolute;left:0;top:125%;width:240px;background:#0b1328;border:1px solid var(--line);padding:9px 11px;border-radius:10px;font-size:12px;color:#d7e1f7;z-index:30;font-weight:400;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);font-weight:600;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}td{padding:8px;border-bottom:1px solid #18233f}
+tr:hover td{background:#101a33}.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px}
+.flag{padding:10px 14px;border-radius:12px;margin:8px 0;font-size:14px}.flag.on{background:#3a1a25;border-left:5px solid var(--red)}.flag.off{background:#11302b;border-left:5px solid var(--grn)}
+.flag small{display:block;color:var(--mut)}
+.verdict{border-radius:18px;padding:18px 22px;color:#07101f}.verdict b{font-size:34px;font-weight:800;display:block;line-height:1.1}
+.mini{height:10px;border-radius:6px;background:#18233f;overflow:hidden}.mini i{display:block;height:100%}
+.contrib{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.cbar{height:12px;position:relative;background:#18233f;border-radius:6px}.cbar i{position:absolute;top:0;height:100%;border-radius:6px}
+canvas{max-width:100%}.ch{position:relative;height:320px}
+.steps{counter-reset:s}.step{display:flex;gap:14px;align-items:flex-start;margin:14px 0}.step:before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3b73e6,#7b54e6);display:grid;place-items:center;font-weight:800}
+.err{background:#3a1a25;border:1px solid var(--red);padding:14px;border-radius:12px}
+footer{max-width:1240px;margin:0 auto;padding:20px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.drop{border:2px dashed #2f4272;border-radius:16px;padding:22px;text-align:center;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<header><div class="bar"><div class="logo"><i>📉</i>IPO Pricing-Risk Lab</div>
+<nav id="nav"></nav></div></header>
+<main id="main">
+<!-- ============ OVERVIEW ============ -->
+<section class="page" id="p-overview">
+ <div class="hero"><div class="kick">Capstone project · Artificial Intelligence</div>
+  <h1>Why do some IPOs <span class="grad">fail on listing?</span></h1>
+  <p class="lead">An AI-based analysis of IPO pricing risk in India, with Paytm (One97 Communications) as the anchor case. Can the warning signs be read when bidding closes?</p>
+  <p style="margin-top:20px"><a class="btn" href="#screener">Try the risk screener</a> &nbsp; <a class="btn ghost" href="#paytm">See the Paytm case</a></p></div>
+ <div class="row c4" id="kpis"></div>
+ <div class="row c2" style="margin-top:20px">
+  <div class="card"><h3>The question</h3>
+   <div class="story">Paytm listed about <b>9% below</b> its ₹2,150 issue price in November 2021 and closed about <b>27% lower</b> on day one, while Zomato and Nykaa listed at large gains.</div>
+   <p>Did demand, valuation or other observable information warn of the loss, and can AI turn those signals into a decision aid available <b>when bidding closes</b>?</p>
+   <h3 style="margin-top:16px">Research questions</h3>
+   <ol style="color:#d7e1f7;padding-left:20px"><li>What separated Paytm from IPOs that gained on listing?</li><li>Which variables best predict a listing below the issue price?</li><li>Do valuation and prospectus text add information beyond demand?</li></ol></div>
+  <div class="card"><h3>Hypotheses</h3><div id="hyps"></div></div></div>
+ <h2 style="margin-top:30px">How the screen works</h2>
+ <div class="row c3 steps">
+  <div class="card step"><div><b>Read the demand</b><div class="sub">At the close of bidding the subscription multiples (total, QIB, NII, retail) are known; the listing price is not.</div></div></div>
+  <div class="card step"><div><b>Score the risk</b><div class="sub">Logistic regression, random forest and XGBoost, trained on 2021–2025 IPOs, estimate the risk of listing below the issue price.</div></div></div>
+  <div class="card step"><div><b>Decide</b><div class="sub">Skip, size down or apply, by your risk appetite. The simulation shows what this would have done to 2026 IPOs.</div></div></div></div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="page" id="p-findings">
+ <div class="kick">Descriptive analysis</div><h2>What the data shows</h2><p class="lead">Demand at the close of bidding separates winners from losers.</p>
+ <div class="seg" id="fseg"><button data-t="year" class="on">By year</button><button data-t="demand">By demand</button><button data-t="scatter">Every IPO</button></div>
+ <div id="f-year"><div class="card"><h3>Share of IPOs listing below the issue price</h3><div class="ch"><canvas id="cYear"></canvas></div></div><div class="tw" style="margin-top:16px" id="tYear"></div></div>
+ <div id="f-demand" hidden><div class="row c2"><div class="card"><h3>By <span class="tip" data-tip="Total times the whole issue was subscribed.">total subscription</span></h3><div class="ch"><canvas id="cBt"></canvas></div></div>
+  <div class="card"><h3>By <span class="tip" data-tip="Non-institutional investors: mainly wealthy (HNI) individuals bidding above ₹2 lakh.">NII</span> subscription</h3><div class="ch"><canvas id="cBn"></canvas></div></div></div>
+  <div class="story">The weaker the demand, the more likely the listing is below the issue price. Paytm sat in the worst band on both measures.</div></div>
+ <div id="f-scatter" hidden><div class="card"><h3>Total subscription vs listing return (each dot is an IPO since 2021)</h3><div class="ch" style="height:480px"><canvas id="cSc"></canvas></div>
+  <div class="sub">Listing return uses the opening (listing) price. White diamond = Paytm. Hover a dot for the company.</div></div></div>
+</section>
+
+<!-- ============ SCREENER ============ -->
+<section class="page" id="p-screener">
+ <div class="kick">Decision aid</div><h2>IPO risk screener</h2><p class="lead">Score an IPO when bidding closes: subscription is known, the listing price is not.</p>
+ <div class="seg" id="sseg"><button data-t="single" class="on">Single IPO</button><button data-t="compare">Compare two</button><button data-t="batch">Batch upload</button></div>
+ <div id="s-single"><div class="row" style="grid-template-columns:minmax(300px,380px) 1fr;align-items:start" id="sgrid">
+  <div class="card" style="position:sticky;top:86px"><h3>Inputs</h3>
+   <input type="text" id="search" list="iposl" placeholder="Search a real IPO (e.g. Swiggy, Hyundai)…"><datalist id="iposl"></datalist>
+   <div style="margin-top:10px"><span class="chip" data-pre="paytm">Paytm 2021</span><span class="chip" data-pre="strong">Strong demand</span><span class="chip" data-pre="weak">Weak demand</span></div>
+   <label>Issue price (₹)</label><input type="number" id="iPrice" value="2150" min="1">
+   <label>Issue size (₹ crore)</label><input type="number" id="iSize" value="18300" min="1">
+   <label><span class="tip" data-tip="Total times the whole issue was subscribed.">Total subscription</span> (x)</label><div class="two"><input type="range" id="rTot" min="0" max="100"><input type="number" id="iTot" step="any" min="0.01"></div>
+   <label><span class="tip" data-tip="Qualified Institutional Buyers: mutual funds, insurers, foreign funds.">QIB</span> subscription (x)</label><div class="two"><input type="range" id="rQib" min="0" max="100"><input type="number" id="iQib" step="any" min="0.01"></div>
+   <label><span class="tip" data-tip="Non-Institutional Investors: mainly wealthy individuals (HNIs).">NII / HNI</span> subscription (x)</label><div class="two"><input type="range" id="rNii" min="0" max="100"><input type="number" id="iNii" step="any" min="0.01"></div>
+   <label>Retail subscription (x)</label><div class="two"><input type="range" id="rRet" min="0" max="100"><input type="number" id="iRet" step="any" min="0.01"></div>
+  </div>
+  <div id="sres"></div></div></div>
+ <div id="s-compare" hidden><div class="row c2"><div class="card" id="cmpA"></div><div class="card" id="cmpB"></div></div><div class="story" id="cmpSum"></div></div>
+ <div id="s-batch" hidden><div class="card"><h3>Score many IPOs at once</h3>
+  <p class="sub">Upload a CSV (or paste rows) with columns: <b>company, issue_price, issue_size, total_x, qib_x, nii_x, retail_x</b>. Missing values are filled with typical values.</p>
+  <div class="drop"><input type="file" id="bfile" accept=".csv,text/csv"> <button class="btn ghost" id="btpl" style="margin-left:10px">Download template</button></div>
+  <label>…or paste CSV text</label><textarea id="btext" rows="5" placeholder="company,issue_price,issue_size,total_x,qib_x,nii_x,retail_x&#10;Example Ltd,350,1200,4.2,6.1,1.8,3.5"></textarea>
+  <p style="margin-top:12px"><button class="btn" id="bgo">Score all</button> <button class="btn ghost" id="bdl" hidden>Download results (CSV)</button></p>
+  <div id="bout"></div></div></div>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section class="page" id="p-models">
+ <div class="kick">Out-of-time test</div><h2>How well do the models predict?</h2><p class="lead" id="mlead"></p>
+ <div class="row c4" id="mk"></div><div class="story">The confidence ranges overlap heavily: the models and the simple rule perform similarly. The AI adds a probability scale and convenience, not a large gain in accuracy.</div>
+ <div class="row c2"><div class="card"><h3>ROC curves</h3><div class="ch"><canvas id="cRoc"></canvas></div><div class="sub">Closer to the top-left is better. Dashed line = random guessing.</div></div>
+  <div class="card"><h3>What the models rely on</h3><div class="ch"><canvas id="cImp"></canvas></div></div></div>
+ <h3 style="margin-top:24px">Full metrics (threshold 0.5)</h3><div class="tw" id="mtab"></div>
+ <h3 style="margin-top:24px">Every 2026 IPO with its score <span class="sub">(click a header to sort)</span></h3><div class="tw" id="m26"></div>
+</section>
+
+<!-- ============ PAYTM ============ -->
+<section class="page" id="p-paytm">
+ <div class="kick">Anchor case</div><h2>Paytm (One97 Communications)</h2><p class="lead">Listed 18 November 2021 at ₹1,955 against a ₹2,150 issue price.</p>
+ <div class="row c4 reveal-grp" id="pk"></div>
+ <h2 style="margin-top:28px">Would the models have flagged it?</h2><div class="story" id="pstory"></div>
+ <div class="row c3" id="pm"></div>
+ <div class="card" style="margin-top:16px"><h3>Predicted probability of loss, four new-age IPOs of 2021</h3><div class="ch"><canvas id="cPay"></canvas></div></div>
+ <h3 style="margin-top:20px">Demand and outcome</h3><div class="tw" id="ptab"></div>
+ <h2 style="margin-top:28px">What separated Paytm from the winners</h2><div class="row c3" id="pwhy"></div>
+ <div class="tw" style="margin-top:16px" id="pval"></div>
+ <p class="sub">Price-to-sales = market cap at offer price ÷ last full-year revenue from operations (own calculation from prospectuses).</p>
+</section>
+
+<!-- ============ SIMULATION ============ -->
+<section class="page" id="p-sim">
+ <div class="kick">What-if replay</div><h2>What if an AI screen had been used on the 2026 IPOs?</h2>
+ <p class="lead">Equal money in each IPO applied to, sold at the listing price. Ignores allotment, brokerage and tax: a replay, not a forecast.</p>
+ <div class="card"><div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center"><div><label style="margin-top:0">Screen using</label>
+  <div id="simM"><span class="chip on" data-m="lr">Logistic regression</span><span class="chip" data-m="rf">Random forest</span><span class="chip" data-m="xgb">XGBoost</span></div></div>
+  <div style="flex:1;min-width:260px"><label style="margin-top:0">Skip an IPO if predicted risk is at least <b id="thrV" class="blu">0.50</b></label><input type="range" id="thr" min="10" max="90" value="50"></div></div></div>
+ <div class="row c4" id="simK" style="margin-top:16px"></div>
+ <div class="row c2" style="margin-top:16px"><div class="card"><h3>Loss rate among applications (%)</h3><div class="ch"><canvas id="cSl"></canvas></div></div>
+  <div class="card"><h3>Average listing return (%)</h3><div class="ch"><canvas id="cSr"></canvas></div></div></div>
+ <div class="tw" style="margin-top:16px" id="simT"></div>
+ <div class="card" style="margin-top:16px"><h3>Threshold sensitivity</h3><div class="ch"><canvas id="cSens"></canvas></div></div>
+ <div class="story">A stricter screen lowers the loss rate but skips more profitable IPOs: the threshold expresses risk appetite, not a statistical optimum. XGBoost's probabilities sit on a different scale, so it needs a lower threshold.</div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="page" id="p-h2">
+ <div class="kick">Hypothesis H2</div><h2>Do valuation and prospectus text add information?</h2>
+ <p class="lead">Price-to-sales, loss-making flag, offer-for-sale share and risk-factor text scores from 29 prospectuses.</p>
+ <div class="row c3"><div class="card"><h4>IPOs with prospectus data</h4><div class="kpi">29</div></div><div class="card"><h4>Best demand-only AUC</h4><div class="kpi blu">0.875</div><div class="sub">logistic, 5-fold cross-validation</div></div><div class="card"><h4>Best with extra features</h4><div class="kpi amb">0.851</div><div class="sub">no improvement</div></div></div>
+ <div class="tw" style="margin-top:16px"><table><tr><th>Model</th><th>AUC: demand only</th><th>AUC: demand + valuation/text</th></tr><tr><td>Logistic regression</td><td>0.875</td><td>0.851</td></tr><tr><td>Random forest</td><td>0.851</td><td>0.798</td></tr><tr><td>XGBoost</td><td>0.851</td><td>0.822</td></tr></table></div>
+ <div class="story"><b>Reading:</b> the extra features did not improve the models, and the confidence ranges overlap heavily. With only 29 IPOs this neither proves nor rules out a contribution, so H2 is <b>not supported in this sample</b>.</div>
+ <div class="card"><h3>Price-to-sales at the offer price vs listing return</h3><div class="ch" style="height:380px"><canvas id="cH2"></canvas></div></div>
+ <h3 style="margin-top:20px">The 29 IPOs</h3><div class="tw" id="h2t"></div>
+ <p class="sub">Text scores are the author's own word lists on the Risk Factors section (per 1,000 words), not an official dictionary. Price-to-sales is less meaningful for banks, insurers and finance companies.</p>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="p-about">
+ <div class="kick">Method and limits</div><h2>About this study</h2>
+ <div class="row c2"><div class="card"><h3>Data</h3><ul><li><b>Training:</b> Kaggle <i>IPO Data India 2010–2025</i> (karanammithul), mainboard IPOs of 2021–2025. Older IPOs are used only for the Paytm back-test.</li><li><b>Test:</b> mainboard IPOs of 2026 (IPOMatrix/Chittorgarh export, 3 December 2026).</li><li><b>Prospectus features:</b> 29 offer documents filed with SEBI.</li><li>REITs, InvITs and trusts are excluded.</li></ul>
+  <h3>Target</h3><p>1 if the <b>listing (opening) price is below the issue price</b>. The synopsis proposed the first-day close, but the Kaggle file has no closing prices.</p>
+  <h3>Models</h3><p>Logistic regression (baseline), random forest and XGBoost, trained on 2021–2025 and tested on 2026. Benchmark: skip if total subscription is under 5x.</p></div>
+ <div class="card"><h3>Limits</h3><ul><li>Only a small number of losing IPOs in the test set, so model differences are within sampling error.</li><li>The two data sources are not reconciled company by company; some rows should be checked against NSE/BSE.</li><li>The simulation ignores allotment, brokerage and tax, and covers one year and one threshold.</li><li>Scores are not calibrated probabilities (class weighting): use them for ranking.</li><li>H2 was tested on only 29 IPOs with simple word lists.</li></ul>
+  <h3>AI assistance</h3><p>An AI assistant (Claude, Anthropic) supported coding and drafting. The author reviewed the outputs and is responsible for all conclusions.</p></div></div>
+ <div class="card" style="margin-top:16px"><h3>Plain-language glossary</h3><div class="row c3">
+  <div><b>IPO</b><div class="sub">Initial public offering: a company's first sale of shares to the public.</div></div>
+  <div><b>Issue price</b><div class="sub">The price at which shares are sold in the IPO.</div></div>
+  <div><b>Listing price</b><div class="sub">The price at which the share first trades on the stock exchange.</div></div>
+  <div><b>Subscription (x)</b><div class="sub">How many times the shares offered were bid for. 10x = ten times as many bids as shares.</div></div>
+  <div><b>QIB</b><div class="sub">Qualified institutional buyers: mutual funds, insurers, foreign funds.</div></div>
+  <div><b>NII / HNI</b><div class="sub">Non-institutional investors: mainly wealthy individuals.</div></div>
+  <div><b>ROC-AUC</b><div class="sub">How well a model ranks risky IPOs above safe ones: 0.5 = guessing, 1.0 = perfect.</div></div>
+  <div><b>Price-to-sales</b><div class="sub">Company value at the offer price divided by yearly revenue. Higher = more expensive.</div></div>
+  <div><b>Out-of-time test</b><div class="sub">Training on earlier years and testing on later ones, so the model never sees the future.</div></div></div></div>
+</section>
+</main>
+<footer>Academic demonstration only. Not investment advice. Scores are model outputs for ranking IPOs, not forecasts.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C={red:'#ff6b6b',grn:'#38d9a0',blu:'#6aa5ff',vio:'#9b7bff',amb:'#ffc247',mut:'#95a3c0'};
+Chart.defaults.color='#95a3c0';Chart.defaults.font.family='Inter,system-ui,sans-serif';Chart.defaults.borderColor='#1f2c4a';
+const cache={},charts={};
+async function get(p){if(!cache[p]){const r=await fetch(p);const j=await r.json();if(j.error)throw new Error(j.error);cache[p]=j}return cache[p]}
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(j.error)throw new Error(j.error);return j}
+const pct=(x,d=0)=>x==null?'–':(x*100).toFixed(d)+'%',f1=x=>x==null?'–':(+x).toFixed(1),f2=x=>x==null?'–':(+x).toFixed(2);
+const lvl=p=>p>=.6?['HIGH RISK',C.red]:p>=.4?['MEDIUM RISK',C.amb]:['LOWER RISK',C.grn];
+function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart($('#'+id),cfg);return charts[id]}
+function kpi(t,v,s,cls=''){return `<div class="card"><h4>${t}</h4><div class="kpi ${cls}">${v}</div><div class="sub">${s||''}</div></div>`}
+function countUp(el){const t=el.dataset.v,n=parseFloat(t);if(isNaN(n))return;const dec=(t.split('.')[1]||'').length,suf=el.dataset.s||'';let s=null;const step=ts=>{s=s||ts;const k=Math.min((ts-s)/900,1),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function table(el,cols,rows,sortable=true,limit=500){let sk=null,sd=1;const draw=()=>{let r=rows.slice();if(sk)r.sort((a,b)=>((a[sk]??-1e9)>(b[sk]??-1e9)?1:-1)*sd);el.innerHTML='<table><thead><tr>'+cols.map(c=>`<th data-k="${c.k}">${c.l}${sk==c.k?(sd>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+r.slice(0,limit).map(x=>'<tr>'+cols.map(c=>`<td>${c.f?c.f(x[c.k],x):(x[c.k]??'–')}</td>`).join('')+'</tr>').join('')+'</tbody></table>';if(sortable)el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sd=sk==k?-sd:1;sk=k;draw()})};draw()}
+const chipRisk=p=>{const[l,c]=lvl(p);return `<span class="badge" style="background:${c}">${(p*100).toFixed(0)}%</span>`};
+const bar=(p)=>{const[,c]=lvl(p);return `<div class="mini" style="width:90px;display:inline-block;vertical-align:middle"><i style="width:${p*100}%;background:${c}"></i></div> ${(p*100).toFixed(0)}%`};
+
+// ---------- navigation
+const PAGES=[['overview','Overview'],['findings','Data findings'],['screener','Risk screener'],['models','Model results'],['paytm','Paytm case'],['sim','AI-screen simulation'],['h2','Valuation & text (H2)'],['about','About & limits']];
+$('#nav').innerHTML=PAGES.map(p=>`<a href="#${p[0]==='sim'?'simulation':p[0]}" data-p="${p[0]}">${p[1]}</a>`).join('');
+const inited={};
+async function route(){let h=(location.hash||'#overview').slice(1);if(h==='simulation')h='sim';if(!PAGES.find(p=>p[0]===h))h='overview';
+ $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+h));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===h));window.scrollTo(0,0);
+ try{if(!inited[h]){inited[h]=1;await INIT[h]()}}catch(e){inited[h]=0;$('#p-'+h).insertAdjacentHTML('afterbegin',`<div class="err">Could not load data: ${e.message}. Is server.py still running?</div>`)}}
+addEventListener('hashchange',route);
+
+// ---------- overview
+const INIT={};
+INIT.overview=async()=>{const o=await get('/api/overview');
+ $('#kpis').innerHTML=kpi('IPOs analysed',`<span class="cu" data-v="${o.n_total}">0</span>`,`${o.n_train} train (2021–25) · ${o.n_test} test (2026)`)+
+  kpi('Below issue price (2026)',`<span class="cu red" data-v="${o.test_rate.toFixed(1)}" data-s="%">0</span>`,`${o.test_losses} of ${o.n_test} IPOs listed below issue`)+
+  kpi('Loss rate by demand',`<span class="blu">${o.loss_lo.toFixed(0)}% → ${o.loss_hi.toFixed(0)}%</span>`,'IPOs under 3x vs over 50x subscribed')+
+  kpi('Best out-of-time AUC',`<span class="cu" data-v="${Math.max(o.auc_rule,...Object.values(o.auc)).toFixed(2)}">0</span>`,'simple 5x rule ≈ logistic regression');
+ $$('.cu').forEach(countUp);
+ const H=[['H1','Subscription is the strongest predictor',`Loss rate falls ${o.loss_lo.toFixed(0)}% → ${o.loss_hi.toFixed(0)}%; 5x rule AUC ${o.auc_rule.toFixed(2)}`,'SUPPORTED',C.grn],
+  ['H2','Valuation + risk text add predictive value','29 IPOs: extra features did not raise AUC','NOT SUPPORTED (small sample)',C.amb],
+  ['H3','Tree models beat the logistic baseline',`Logistic ${o.auc['Logistic regression'].toFixed(2)} · forest ${o.auc['Random forest'].toFixed(2)} · XGBoost ${o.auc['XGBoost'].toFixed(2)}`,'NOT SUPPORTED',C.red]];
+ $('#hyps').innerHTML=H.map(h=>`<div style="padding:12px 0;border-bottom:1px solid #1f2c4a"><b>${h[0]} · ${h[1]}</b><div class="sub">${h[2]}</div><span class="badge" style="background:${h[4]};margin-top:8px">${h[3]}</span></div>`).join('')};
+
+// ---------- findings
+INIT.findings=async()=>{const o=await get('/api/overview');
+ $('#fseg').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#fseg button').forEach(b=>b.classList.toggle('on',b===e.target));['year','demand','scatter'].forEach(k=>$('#f-'+k).hidden=k!==t);if(t==='scatter'&&!inited.sc){inited.sc=1;scatter()}};
+ mk('cYear',{type:'bar',data:{labels:o.years.map(y=>y.year),datasets:[{label:'% below issue price',data:o.years.map(y=>y.rate),backgroundColor:C.blu,borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'% listed below issue price'},beginAtZero:true}}}});
+ table($('#tYear'),[{k:'year',l:'Year'},{k:'n',l:'IPOs'},{k:'below',l:'Below issue'},{k:'rate',l:'Loss rate (%)',f:f1},{k:'avg',l:'Avg listing return (%)',f:f1},{k:'med',l:'Median total subscription (x)',f:f1}],o.years,false);
+ const bb=(id,b)=>mk(id,{type:'bar',data:{labels:b.map(x=>x.band),datasets:[{data:b.map(x=>x.rate),backgroundColor:b.map((x,i)=>`rgba(255,107,107,${.35+.65*x.rate/55})`),borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}% of ${b[c.dataIndex].n} IPOs`}}},scales:{y:{beginAtZero:true,title:{display:true,text:'% below issue price'}}}}});
+ bb('cBt',o.bands_total);bb('cBn',o.bands_nii)};
+async function scatter(){const s=(await get('/api/scatter')).points;const pt=(a)=>a.map(p=>({x:p.x,y:p.y,c:p.c}));
+ mk('cSc',{type:'scatter',data:{datasets:[{label:'At/above issue',data:pt(s.filter(p=>!p.l&&!p.p)),backgroundColor:'rgba(106,165,255,.6)',pointRadius:4},{label:'Below issue',data:pt(s.filter(p=>p.l&&!p.p)),backgroundColor:'rgba(255,107,107,.7)',pointRadius:4},{label:'Paytm',data:pt(s.filter(p=>p.p)),backgroundColor:'#fff',pointStyle:'rectRot',pointRadius:10}]},
+ options:{maintainAspectRatio:false,scales:{x:{type:'logarithmic',afterBuildTicks:a=>{a.ticks=[0.1,0.5,1,2,5,10,20,50,100,200,500].map(value=>({value}))},ticks:{callback:v=>v+'x'},title:{display:true,text:'Total subscription (x, log scale)'}},y:{title:{display:true,text:'Listing return (%)'}}},plugins:{tooltip:{callbacks:{label:c=>`${c.raw.c}: ${c.raw.x}x → ${c.raw.y.toFixed(1)}%`}}}}})}
+
+// ---------- screener
+const PRE={paytm:[2150,18300,1.89,2.79,0.24,1.66],strong:[300,2000,85,150,120,25],weak:[120,900,1.4,2.1,0.6,1.1]};
+const sl=(r,n)=>{const v=Math.pow(10,-1+4*(r.value/100));n.value=+v.toPrecision(3)}, ns=(n,r)=>{r.value=Math.max(0,Math.min(100,(Math.log10(Math.max(+n.value,.1))+1)/4*100))};
+const IDS=[['rTot','iTot'],['rQib','iQib'],['rNii','iNii'],['rRet','iRet']];
+let IPOS=[],tmr;
+function gauge(p){const [,col]=lvl(p),pt=(a,r)=>[130+r*Math.cos(a),125-r*Math.sin(a)];const arc=(p0,p1,c)=>{const a0=Math.PI*(1-p0),a1=Math.PI*(1-p1),[x0,y0]=pt(a0,100),[x1,y1]=pt(a1,100);return `<path d="M${x0},${y0} A100,100 0 0,1 ${x1},${y1}" stroke="${c}" stroke-width="22" fill="none"/>`};const [nx,ny]=pt(Math.PI*(1-p),78);
+ return `<svg viewBox="0 0 260 160" width="100%" style="max-width:340px">${arc(0,.4,C.grn)}${arc(.4,.6,C.amb)}${arc(.6,1,C.red)}<line x1="130" y1="125" x2="${nx}" y2="${ny}" stroke="#e9eefb" stroke-width="5" stroke-linecap="round" style="transition:.4s"/><circle cx="130" cy="125" r="9" fill="#e9eefb"/><text x="130" y="155" text-anchor="middle" font-size="22" font-weight="800" fill="${col}">${(p*100).toFixed(0)}%</text></svg>`}
+function resultHTML(r,actual){const [l,c]=lvl(r.avg);const m=r.probs;
+ return `<div class="row" style="grid-template-columns:minmax(220px,300px) 1fr;align-items:center"><div>${gauge(r.avg)}</div><div class="verdict" style="background:${c}"><span style="font-size:12px;font-weight:700;opacity:.8">VERDICT</span><b>${l}</b>of listing below the issue price<div style="font-size:13px;margin-top:6px;font-weight:600">Simple rule (skip if total &lt; 5x): ${r.rule_skip?'SKIP':'passes'}</div></div></div>
+ <div class="row" style="grid-template-columns:repeat(3,1fr);margin-top:14px">${Object.entries(m).map(([k,v])=>kpi(k,(v*100).toFixed(0)+'%')).join('')}</div>
+ ${actual?`<div class="flag ${actual.below?'on':'off'}"><b>Actual outcome of ${actual.c}:</b> listing return ${actual.ret>0?'+':''}${(+actual.ret).toFixed(1)}% (${actual.below?'below':'at/above'} issue price)${actual.year>=2021&&actual.year<=2025?'<small>This IPO was in the training period, so its score is not out-of-sample.</small>':''}</div>`:''}
+ <div class="card" style="margin-top:14px"><h3>Why this score</h3>${r.explain.map(t=>`<p style="margin:6px 0">• ${t}</p>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h3>Red-flag checklist</h3>${r.flags.map(f=>`<div class="flag ${f.on?'on':'off'}"><b>${f.on?'⚑':'✓'} ${f.label}</b><small>${f.hint} Historically ${f.rate.toFixed(0)}% of such IPOs (${f.n}) listed below issue price.</small></div>`).join('')}</div>
+ <div class="row c2" style="margin-top:14px"><div class="card"><h3>What drove the score</h3><div class="sub" style="margin-bottom:8px">Red pushes risk up, green pulls it down.</div>${(()=>{const mx=Math.max(...r.contrib.map(x=>Math.abs(x.value)),1e-6);return r.contrib.slice().sort((a,b)=>Math.abs(b.value)-Math.abs(a.value)).map(x=>{const w=Math.abs(x.value)/mx*50;return `<div class="contrib"><span>${x.name}</span><div class="cbar"><i style="left:${x.value>=0?50:50-w}%;width:${w}%;background:${x.value>=0?C.red:C.grn}"></i></div><span style="color:${x.value>=0?C.red:C.grn}">${x.value>0?'+':''}${x.value.toFixed(1)}</span></div>`}).join('')})()}</div>
+ <div class="card"><h3>Most similar past IPOs</h3><div class="tw" style="max-height:none;border:0"><table><tr><th>IPO</th><th>Yr</th><th>Total</th><th>Listing</th></tr>${r.similar.map(s=>`<tr><td>${s.company}</td><td>${s.year}</td><td>${f1(s.total_x)}x</td><td style="color:${s.ret<0?C.red:C.grn}">${s.ret>0?'+':''}${f1(s.ret)}%</td></tr>`).join('')}</table></div></div></div>`}
+function readInputs(){return{price:+$('#iPrice').value,size:+$('#iSize').value,total:+$('#iTot').value,qib:+$('#iQib').value,nii:+$('#iNii').value,retail:+$('#iRet').value}}
+let ACT=null;
+async function scoreNow(){try{const r=await post('/api/score',readInputs());$('#sres').innerHTML=resultHTML(r,ACT)}catch(e){$('#sres').innerHTML=`<div class="err">${e.message}</div>`}}
+function setVals(v,act){ACT=act||null;$('#iPrice').value=v[0];$('#iSize').value=v[1];[2,3,4,5].forEach((k,i)=>{$('#'+IDS[i][1]).value=v[k];ns($('#'+IDS[i][1]),$('#'+IDS[i][0]))});scoreNow()}
+INIT.screener=async()=>{IPOS=await get('/api/ipos');$('#iposl').innerHTML=IPOS.map(i=>`<option value="${i.c.replace(/"/g,'')}">`).join('');
+ IDS.forEach(([r,n])=>{$('#'+r).oninput=()=>{sl($('#'+r),$('#'+n));ACT=null;deb()};$('#'+n).oninput=()=>{ns($('#'+n),$('#'+r));ACT=null;deb()}});
+ ['iPrice','iSize'].forEach(i=>$('#'+i).oninput=()=>{ACT=null;deb()});
+ const deb=()=>{clearTimeout(tmr);tmr=setTimeout(scoreNow,200)};
+ $$('[data-pre]').forEach(c=>c.onclick=()=>setVals(PRE[c.dataset.pre]));
+ $('#search').onchange=()=>{const i=IPOS.filter(x=>x.c===$('#search').value).pop();if(i)setVals([i.price,i.size,i.total,i.qib,i.nii,i.retail],i)};
+ $('#sseg').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#sseg button').forEach(b=>b.classList.toggle('on',b===e.target));['single','compare','batch'].forEach(k=>$('#s-'+k).hidden=k!==t);if(t==='compare'&&!inited.cmp){inited.cmp=1;initCompare()}};
+ $('#sgrid').style.gridTemplateColumns=innerWidth<900?'1fr':'minmax(300px,380px) 1fr';
+ setVals(PRE.paytm);initBatch()};
+// compare
+function pickCard(id,def){const el=$(id);el.innerHTML=`<input type="text" list="iposl" placeholder="Search an IPO…" value="${def}"><div class="cmpres" style="margin-top:12px"></div>`;const inp=el.querySelector('input'),out=el.querySelector('.cmpres');
+ const go=async()=>{const i=IPOS.filter(x=>x.c===inp.value).pop();if(!i){out.innerHTML='<div class="sub">Pick an IPO from the list.</div>';return}
+  const r=await post('/api/score',{price:i.price,size:i.size,total:i.total,qib:i.qib,nii:i.nii,retail:i.retail});el._r=r;el._i=i;const [l,c]=lvl(r.avg);
+  out.innerHTML=`${gauge(r.avg)}<div class="verdict" style="background:${c};margin:8px 0"><b style="font-size:26px">${l}</b></div><table><tr><td>Total subscription</td><td><b>${f1(i.total)}x</b></td></tr><tr><td>QIB</td><td><b>${f1(i.qib)}x</b></td></tr><tr><td>NII</td><td><b>${f1(i.nii)}x</b></td></tr><tr><td>Issue size</td><td><b>₹${Math.round(i.size).toLocaleString()} cr</b></td></tr><tr><td>Actual listing return</td><td><b style="color:${i.ret<0?C.red:C.grn}">${i.ret>0?'+':''}${f1(i.ret)}%</b></td></tr></table>`;summ()};
+ inp.onchange=go;go()}
+function summ(){const a=$('#cmpA')._r,b=$('#cmpB')._r;if(!a||!b)return;const A=$('#cmpA')._i,B=$('#cmpB')._i;const hi=a.avg>=b.avg?A:B,lo=a.avg>=b.avg?B:A;
+ $('#cmpSum').innerHTML=`<b>${hi.c}</b> scores riskier (${(Math.max(a.avg,b.avg)*100).toFixed(0)}%) than <b>${lo.c}</b> (${(Math.min(a.avg,b.avg)*100).toFixed(0)}%). Total subscription was ${f1(hi.total)}x versus ${f1(lo.total)}x.`}
+function initCompare(){pickCard('#cmpA','One97 Communications');pickCard('#cmpB',(IPOS.find(i=>/Eternal/.test(i.c))||IPOS[0]).c)}
+// batch
+const TPL='company,issue_price,issue_size,total_x,qib_x,nii_x,retail_x\nExample Strong Ltd,300,2000,85,150,120,25\nExample Weak Ltd,120,900,1.4,2.1,0.6,1.1\n';
+function parseCSV(t){const L=t.trim().split(/\r?\n/).filter(x=>x.trim());if(L.length<2)return[];const sp=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(s=>s.trim())};const H=sp(L[0]).map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,''));
+ const idx=(...n)=>H.findIndex(h=>n.includes(h));const ix={company:idx('company','name','ipo'),price:idx('issueprice','price'),size:idx('issuesize','size'),total:idx('totalx','total','totalsubscription'),qib:idx('qibx','qib'),nii:idx('niix','nii','hni'),retail:idx('retailx','retail')};
+ return L.slice(1).map(l=>{const c=sp(l),g=k=>ix[k]>=0&&c[ix[k]]!==''?parseFloat(c[ix[k]]):null;return{company:ix.company>=0?c[ix.company]:'',price:g('price'),size:g('size'),total:g('total'),qib:g('qib'),nii:g('nii'),retail:g('retail')}})}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click()}
+function initBatch(){let res=null;$('#btpl').onclick=()=>dl('ipo_template.csv',TPL);$('#bfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('#btext').value=t})};
+ $('#bgo').onclick=async()=>{const rows=parseCSV($('#btext').value||'');if(!rows.length){$('#bout').innerHTML='<div class="err" style="margin-top:12px">No rows found. Use the template format.</div>';return}
+  try{res=await post('/api/batch',{rows});$('#bdl').hidden=false;table($('#bout'),[{k:'company',l:'IPO'},{k:'total',l:'Total x',f:f1},{k:'qib',l:'QIB x',f:f1},{k:'nii',l:'NII x',f:f1},{k:'lr',l:'Logistic',f:chipRisk},{k:'rf',l:'Forest',f:chipRisk},{k:'xgb',l:'XGBoost',f:chipRisk},{k:'avg',l:'Average',f:bar},{k:'level',l:'Level'},{k:'rule',l:'5x rule'}],res.sort((a,b)=>b.avg-a.avg))}catch(e){$('#bout').innerHTML=`<div class="err" style="margin-top:12px">${e.message}</div>`}};
+ $('#bdl').onclick=()=>{if(!res)return;dl('ipo_risk_scores.csv','company,total_x,qib_x,nii_x,logistic,forest,xgboost,average,level,rule_5x\n'+res.map(r=>[JSON.stringify(r.company),r.total,r.qib,r.nii,r.lr.toFixed(3),r.rf.toFixed(3),r.xgb.toFixed(3),r.avg.toFixed(3),r.level,r.rule].join(',')).join('\n'))}}
+
+// ---------- models
+INIT.models=async()=>{const m=await get('/api/models');$('#mlead').textContent=`Trained on 2021–2025 (${m.n_train} IPOs), tested on 2026 (${m.n_test} IPOs, ${m.n_loss} below issue price).`;
+ $('#mk').innerHTML=m.table.map(r=>kpi(r.model,r.auc.toFixed(2),`95% CI ${r.lo.toFixed(2)}–${r.hi.toFixed(2)}`)).join('');
+ const cols=[C.blu,C.vio,C.red,C.amb];const names=['Logistic regression','Random forest','XGBoost','Simple rule'];
+ mk('cRoc',{type:'scatter',data:{datasets:[...names.map((n,i)=>({label:n,data:m.roc[n].fpr.map((x,j)=>({x,y:m.roc[n].tpr[j]})),showLine:true,borderColor:cols[i],pointRadius:0,borderWidth:2.5,stepped:true})),{label:'Random',data:[{x:0,y:0},{x:1,y:1}],showLine:true,borderColor:'#4a587a',borderDash:[5,5],pointRadius:0}]},options:{maintainAspectRatio:false,scales:{x:{min:0,max:1,title:{display:true,text:'False positive rate'}},y:{min:0,max:1,title:{display:true,text:'True positive rate'}}}}});
+ const ks=Object.keys(m.importance.forest),nz=o=>{const s=Object.values(o).reduce((a,b)=>a+b,0);return ks.map(k=>o[k]/s)};
+ mk('cImp',{type:'bar',data:{labels:ks,datasets:[{label:'Random forest importance',data:nz(m.importance.forest),backgroundColor:C.vio,borderRadius:6},{label:'Logistic |coefficient|',data:nz(m.importance.logistic),backgroundColor:C.blu,borderRadius:6}]},options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Share of total weight'}}}}});
+ table($('#mtab'),[{k:'model',l:'Model'},{k:'auc',l:'ROC-AUC',f:f2},{k:'lo',l:'CI low',f:f2},{k:'hi',l:'CI high',f:f2},{k:'precision',l:'Precision',f:f2},{k:'recall',l:'Recall',f:f2},{k:'f1',l:'F1',f:f2}],m.table,false);
+ table($('#m26'),[{k:'company',l:'IPO'},{k:'listing_date',l:'Listed'},{k:'total_x',l:'Total x',f:f1},{k:'listing_return_pct',l:'Listing %',f:(v)=>`<span style="color:${v<0?C.red:C.grn}">${v>0?'+':''}${f1(v)}</span>`},{k:'listed_below_issue',l:'Below issue?',f:v=>v?'<span class="red">Yes</span>':'No'},{k:'lr',l:'Logistic',f:bar},{k:'rf',l:'Forest',f:bar},{k:'xgb',l:'XGBoost',f:bar}],m.test)};
+
+// ---------- paytm
+INIT.paytm=async()=>{const p=await get('/api/paytm'),b=p.backtest;if(!b){$('#pstory').textContent='Paytm not found in dataset.';return}
+ $('#pk').innerHTML=kpi('Issue size','₹18,300 cr','largest of the four new-age IPOs')+kpi('Total subscription','<span class="red">1.89x</span>','QIB 2.79x · retail 1.66x')+kpi('NII subscription','<span class="red">0.24x</span>','lower than ~98% of IPOs')+kpi('Price-to-sales','<span class="red">≈ 49.7</span>','loss-making · 54.6% offer for sale');
+ $('#pstory').innerHTML=`Models retrained <b>only on the ${b.n_past} IPOs listed before ${b.cutoff}</b>, then applied to Paytm and three other new-age IPOs. No look-ahead.`;
+ const pay=b.rows.find(r=>r.company==='Paytm');$('#pm').innerHTML=Object.keys(pay.probs).map(n=>kpi('Paytm · '+n,`<span class="red">${(pay.probs[n]*100).toFixed(0)}%</span>`,`riskier than ${pay.rank[n].toFixed(0)}% of earlier 2021 IPOs`)).join('');
+ const ord=['Paytm','PB Fintech','Zomato','Nykaa'],rows=ord.map(o=>b.rows.find(r=>r.company===o)).filter(Boolean),mn=Object.keys(pay.probs);
+ mk('cPay',{type:'bar',data:{labels:rows.map(r=>r.company),datasets:mn.map((n,i)=>({label:n,data:rows.map(r=>r.probs[n]),backgroundColor:[C.blu,C.vio,'#c7d6f5'][i],borderRadius:6}))},options:{maintainAspectRatio:false,scales:{y:{min:0,max:1,title:{display:true,text:'Predicted probability of loss'}}}}});
+ table($('#ptab'),[{k:'company',l:'Company'},{k:'actual',l:'Actual listing return (%)',f:v=>`<span style="color:${v<0?C.red:C.grn}">${v>0?'+':''}${f1(v)}</span>`},{k:'issue_size',l:'Issue size (₹ cr)',f:v=>Math.round(v).toLocaleString()},{k:'total',l:'Total x',f:f2},{k:'qib',l:'QIB x',f:f2},{k:'nii',l:'NII x',f:f2},{k:'retail',l:'Retail x',f:f2}],rows,false);
+ $('#pwhy').innerHTML=kpi('Weak demand everywhere','<span class="red">0.24x</span>','NII at 0.24x, lower than about 98% of IPOs')+kpi('Biggest issue of the group','₹18,300 cr','vs ₹9,375 cr Zomato, ₹5,710 cr PB Fintech, ₹5,350 cr Nykaa')+kpi('Expensive and loss-making','<span class="red">≈ 49.7x sales</span>','FY2021 loss ₹1,701 cr; over half the offer sold by existing holders');
+ table($('#pval'),[{k:'company',l:'Company'},{k:'price_to_sales',l:'Price-to-sales',f:f1},{k:'loss_making',l:'Loss-making',f:v=>v?'Yes':'No'},{k:'ofs_share_pct',l:'Offer for sale (%)',f:f1}],p.valuation,false)};
+
+// ---------- simulation
+INIT.sim=async()=>{const s=await get('/api/sim');let M='lr';const R=s.rows;
+ const summ=(name,skip)=>{const keep=R.filter((r,i)=>!skip[i]);const lose=keep.filter(r=>r.ret<0).length;return{name,n:keep.length,loss:keep.length?lose/keep.length*100:0,avg:keep.length?keep.reduce((a,r)=>a+r.ret,0)/keep.length:0,avoided:R.filter((r,i)=>skip[i]&&r.ret<0).length,missed:R.filter((r,i)=>skip[i]&&r.ret>=0).length}};
+ const names={lr:'Logistic regression',rf:'Random forest',xgb:'XGBoost'};
+ function draw(){const t=+$('#thr').value/100;$('#thrV').textContent=t.toFixed(2);const rows=[summ('Apply to every IPO',R.map(()=>false)),summ(`Rule: skip if total < ${s.rule}x`,R.map(r=>(r.total??1e9)<s.rule))];Object.keys(names).forEach(k=>rows.push(summ('AI screen: '+names[k],R.map(r=>r[k]>=t))));
+  const b=rows[0],me=rows[2+Object.keys(names).indexOf(M)];
+  $('#simK').innerHTML=kpi('Loss rate',`<span class="${me.loss<b.loss?'grn':'red'}">${b.loss.toFixed(1)}% → ${me.loss.toFixed(1)}%</span>`,'all IPOs → AI screen')+kpi('Avg listing return',`${b.avg.toFixed(1)}% → ${me.avg.toFixed(1)}%`,'per application')+kpi('Losing IPOs avoided',`${me.avoided} of ${s.n_loss}`,`screen applies to ${me.n} of ${R.length}`)+kpi('Winning IPOs skipped',`<span class="amb">${me.missed}</span>`,'the price of being careful');
+  const lab=['All IPOs','Rule <5x','Logistic','Forest','XGBoost'],cc=rows.map((r,i)=>i===2+Object.keys(names).indexOf(M)?C.vio:'#5d7bb8');
+  const bc=(id,d,col)=>mk(id,{type:'bar',data:{labels:lab,datasets:[{data:d,backgroundColor:col,borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300}}});
+  bc('cSl',rows.map(r=>+r.loss.toFixed(1)),cc.map((c,i)=>i===0?'#8a94a6':C.red));bc('cSr',rows.map(r=>+r.avg.toFixed(1)),cc.map((c,i)=>i===0?'#8a94a6':C.blu));
+  table($('#simT'),[{k:'name',l:'Approach'},{k:'n',l:'IPOs applied'},{k:'loss',l:'Loss rate (%)',f:f1},{k:'avg',l:'Avg listing return (%)',f:f1},{k:'avoided',l:'Losers avoided'},{k:'missed',l:'Gainers missed'}],rows,false)}
+ $('#thr').oninput=draw;$('#simM').onclick=e=>{const m=e.target.dataset.m;if(!m)return;M=m;$$('#simM .chip').forEach(c=>c.classList.toggle('on',c===e.target));draw()};draw();
+ const th=[];for(let t=.2;t<.86;t+=.05)th.push(+t.toFixed(2));const cols={lr:C.blu,rf:C.vio,xgb:C.red};
+ mk('cSens',{type:'line',data:{labels:th,datasets:Object.keys(names).map(k=>({label:names[k],data:th.map(t=>{const keep=R.filter(r=>r[k]<t);return keep.length?keep.filter(r=>r.ret<0).length/keep.length*100:null}),borderColor:cols[k],backgroundColor:cols[k],tension:.25,borderWidth:2.5,pointRadius:3}))},options:{maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Skip if predicted risk ≥'}},y:{title:{display:true,text:'Loss rate among applications (%)'},beginAtZero:true}}}})};
+
+// ---------- H2
+INIT.h2=async()=>{const h=(await get('/api/h2')).rows||[];const r2=h.filter(r=>r.price_to_sales&&r.listing_return_pct!=null);
+ mk('cH2',{type:'scatter',data:{datasets:[{label:'At/above issue',data:r2.filter(r=>!r.listed_below_issue).map(r=>({x:r.price_to_sales,y:r.listing_return_pct,c:r.company})),backgroundColor:C.blu,pointRadius:7},{label:'Below issue',data:r2.filter(r=>r.listed_below_issue).map(r=>({x:r.price_to_sales,y:r.listing_return_pct,c:r.company})),backgroundColor:C.red,pointRadius:7}]},options:{maintainAspectRatio:false,scales:{x:{type:'logarithmic',afterBuildTicks:a=>{a.ticks=[1,2,5,10,20,50,100].map(value=>({value}))},title:{display:true,text:'Price-to-sales at offer price (log)'}},y:{title:{display:true,text:'Listing return (%)'}}},plugins:{tooltip:{callbacks:{label:c=>`${c.raw.c}: P/S ${c.raw.x}, return ${(+c.raw.y).toFixed(1)}%`}}}}});
+ table($('#h2t'),[{k:'company',l:'IPO'},{k:'year',l:'Year'},{k:'price_to_sales',l:'Price/sales',f:f1},{k:'loss_making',l:'Loss-making',f:v=>v?'Yes':'No'},{k:'ofs_share_pct',l:'OFS %',f:f1},{k:'negative_per_1000',l:'Negative words',f:f1},{k:'uncertainty_per_1000',l:'Uncertainty',f:f1},{k:'going_loss_per_1000',l:'Going-loss',f:f2},{k:'regulatory_per_1000',l:'Regulatory',f:f1},{k:'total_x',l:'Total x',f:f1},{k:'listing_return_pct',l:'Listing %',f:f1}],h)};
+INIT.about=async()=>{};
+route();
+</script></body></html>

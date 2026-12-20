@@ -1,0 +1,6 @@
+approach,ipos_applied,loss_rate_pct,avg_listing_return_pct,losers_avoided,gainers_missed
+Traditional: apply to every IPO,111,23.4,13.7,0,0
+Rule of thumb: skip if total subscription < 5x,68,7.4,23.3,21,22
+AI-supported: Logistic regression,55,5.5,27.4,23,33
+AI-supported: Random forest,63,9.5,23.3,20,28
+AI-supported: XGBoost,62,11.3,22.8,19,30

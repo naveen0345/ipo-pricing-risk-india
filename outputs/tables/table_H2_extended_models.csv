@@ -1,0 +1,7 @@
+features,model,auc,auc_low,auc_high
+Demand only,Logistic regression,0.875,0.717,0.975
+Demand only,Random forest,0.851,0.673,0.976
+Demand only,XGBoost,0.851,0.684,0.966
+Demand + valuation/text,Logistic regression,0.851,0.678,0.966
+Demand + valuation/text,Random forest,0.798,0.601,0.939
+Demand + valuation/text,XGBoost,0.822,0.637,0.951

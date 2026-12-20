@@ -1,0 +1,15 @@
+IPO PRICING-RISK LAB - how to run (Windows, VS Code)
+
+FILES IN THIS ZIP
+  server.py          the web app backend (trains the models, serves the pages)
+  webapp\index.html  the web app screen (all 8 pages)
+  webapp\chart.umd.js  chart library (bundled, no internet needed)
+  test_app.py        automatic test (13 checks)
+
+Unzip INTO C:\Users\neeha\Downloads\ipo_project  (next to config.py and common.py).
+Needed data (already in your project): data\processed\ipo_dataset.csv,
+  data\valuation.csv, data\processed\text_scores.csv
+
+Terminal 1:  .venv\Scripts\activate   then   python server.py   (wait ~40 s for "Ready.")
+Terminal 2:  .venv\Scripts\activate   then   python test_app.py  (expect 13 of 13 passed)
+Browser:     http://localhost:8000     Stop the server with Ctrl+C.

@@ -1,0 +1,5 @@
+total_band,ipos,below_issue,loss_rate_pct,median_return_pct
+<3x,108,54,50.0,-0.0
+3-10x,66,23,34.8,2.6
+10-50x,118,22,18.6,10.2
+>50x,164,3,1.8,35.9
