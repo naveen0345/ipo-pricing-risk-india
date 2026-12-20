@@ -265,16 +265,17 @@ INIT.screener=async()=>{IPOS=await get('/api/ipos');$('#iposl').innerHTML=IPOS.m
  ['iPrice','iSize'].forEach(i=>$('#'+i).oninput=()=>{ACT=null;deb()});
  const deb=()=>{clearTimeout(tmr);tmr=setTimeout(scoreNow,200)};
  $$('[data-pre]').forEach(c=>c.onclick=()=>setVals(PRE[c.dataset.pre]));
- $('#search').onchange=()=>{const i=IPOS.filter(x=>x.c===$('#search').value).pop();if(i)setVals([i.price,i.size,i.total,i.qib,i.nii,i.retail],i)};
+ showAll($('#search'));$('#search').onchange=()=>{const i=IPOS.filter(x=>x.c===$('#search').value).pop();if(i)setVals([i.price,i.size,i.total,i.qib,i.nii,i.retail],i)};
  $('#sseg').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#sseg button').forEach(b=>b.classList.toggle('on',b===e.target));['single','compare','batch'].forEach(k=>$('#s-'+k).hidden=k!==t);if(t==='compare'&&!inited.cmp){inited.cmp=1;initCompare()}};
  $('#sgrid').style.gridTemplateColumns=innerWidth<900?'1fr':'minmax(300px,380px) 1fr';
  setVals(PRE.paytm);initBatch()};
 // compare
+function showAll(inp){let prev='';inp.addEventListener('focus',()=>{prev=inp.value;inp.value=''});inp.addEventListener('blur',()=>{if(inp.value==='')inp.value=prev})}
 function pickCard(id,def){const el=$(id);el.innerHTML=`<input type="text" list="iposl" placeholder="Search an IPO…" value="${def}"><div class="cmpres" style="margin-top:12px"></div>`;const inp=el.querySelector('input'),out=el.querySelector('.cmpres');
  const go=async()=>{const i=IPOS.filter(x=>x.c===inp.value).pop();if(!i){out.innerHTML='<div class="sub">Pick an IPO from the list.</div>';return}
   const r=await post('/api/score',{price:i.price,size:i.size,total:i.total,qib:i.qib,nii:i.nii,retail:i.retail});el._r=r;el._i=i;const [l,c]=lvl(r.avg);
   out.innerHTML=`${gauge(r.avg)}<div class="verdict" style="background:${c};margin:8px 0"><b style="font-size:26px">${l}</b></div><table><tr><td>Total subscription</td><td><b>${f1(i.total)}x</b></td></tr><tr><td>QIB</td><td><b>${f1(i.qib)}x</b></td></tr><tr><td>NII</td><td><b>${f1(i.nii)}x</b></td></tr><tr><td>Issue size</td><td><b>₹${Math.round(i.size).toLocaleString()} cr</b></td></tr><tr><td>Actual listing return</td><td><b style="color:${i.ret<0?C.red:C.grn}">${i.ret>0?'+':''}${f1(i.ret)}%</b></td></tr></table>`;summ()};
- inp.onchange=go;go()}
+ showAll(inp);inp.onchange=go;go()}
 function summ(){const a=$('#cmpA')._r,b=$('#cmpB')._r;if(!a||!b)return;const A=$('#cmpA')._i,B=$('#cmpB')._i;const hi=a.avg>=b.avg?A:B,lo=a.avg>=b.avg?B:A;
  $('#cmpSum').innerHTML=`<b>${hi.c}</b> scores riskier (${(Math.max(a.avg,b.avg)*100).toFixed(0)}%) than <b>${lo.c}</b> (${(Math.min(a.avg,b.avg)*100).toFixed(0)}%). Total subscription was ${f1(hi.total)}x versus ${f1(lo.total)}x.`}
 function initCompare(){pickCard('#cmpA','One97 Communications');pickCard('#cmpB',(IPOS.find(i=>/Eternal/.test(i.c))||IPOS[0]).c)}
