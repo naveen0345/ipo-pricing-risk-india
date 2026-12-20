@@ -164,7 +164,7 @@ def score_frame(rows):
 
 
 def level(p):
-    return "HIGH" if p >= .6 else "MEDIUM" if p >= .4 else "LOWER"
+    return "HIGH" if p >= .75 else "MEDIUM" if p >= .5 else "LOWER"
 
 
 def score_one(r):
@@ -299,10 +299,13 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = 8000
-    srv = ThreadingHTTPServer(("127.0.0.1", port), H)
-    print(f"\nReady.  Open http://localhost:{port}   (stop with Ctrl+C)")
-    threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{port}")).start()
+    import os
+    cloud = "PORT" in os.environ                      # set automatically by hosting services
+    port = int(os.environ.get("PORT", 8000))
+    srv = ThreadingHTTPServer(("0.0.0.0" if cloud else "127.0.0.1", port), H)
+    print(f"\nReady.  Open http://localhost:{port}   (stop with Ctrl+C)", flush=True)
+    if not cloud:
+        threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{port}")).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ipo-pricing-risk-lab
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: python server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
